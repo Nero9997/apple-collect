@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dw1xb0j4ag0sy"]
+
+[ext_resource type="Script" uid="uid://dfxxfh7jaetn1" path="res://Character.cs" id="1_7ig0a"]
+[ext_resource type="PackedScene" uid="uid://cxk6qayykkrao" path="res://Model/unknownperson.gltf" id="1_oolk3"]
+[ext_resource type="PackedScene" uid="uid://k2hncf4t3ol3" path="res://PointCounter.tscn" id="2_atbvg"]
+[ext_resource type="Script" uid="uid://cqp13g187xhn7" path="res://cameraSpringArm.cs" id="3_lcuhw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_chqlt"]
+radius = 0.48864746
+height = 0.9772949
+
+[node name="Node3D" type="CharacterBody3D" unique_id=1922674571 groups=["Player"]]
+script = ExtResource("1_7ig0a")
+PointCountScene = ExtResource("2_atbvg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1725310933 groups=["Player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.032619, 0.12801623, -0.15125656)
+shape = SubResource("CapsuleShape3D_chqlt")
+
+[node name="unknownperson" parent="." unique_id=1735782474 instance=ExtResource("1_oolk3")]
+transform = Transform3D(2.219787e-08, 0, -0.084627435, 0, 0.094027475, 0, 0.11400642, 0, 1.647757e-08, -0.24324603, 0.0015001297, -0.22063646)
+
+[node name="SpringArm" type="SpringArm3D" parent="." unique_id=433037765]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.02570545, 0.44459414, 0)
+margin = 0.2
+script = ExtResource("3_lcuhw")
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm" unique_id=1312571149]
+current = true
+
+[node name="UI" type="CanvasGroup" parent="." unique_id=26926364]

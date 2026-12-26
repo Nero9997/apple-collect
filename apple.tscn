@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://whun68cfgtyg"]
+
+[ext_resource type="PackedScene" uid="uid://o1it53ocrygl" path="res://Model/apple/apple.gltf" id="1_a202f"]
+[ext_resource type="Script" uid="uid://d10t4k8e5wqxo" path="res://Apple.cs" id="1_n78qv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lg8rx"]
+radius = 0.477417
+height = 0.954834
+
+[node name="Node3D" type="Node3D" unique_id=572522179]
+script = ExtResource("1_n78qv")
+
+[node name="apple" parent="." unique_id=1455169398 instance=ExtResource("1_a202f")]
+transform = Transform3D(0.49720836, 0, 0, 0, 0.40219977, 0, 0, 0, 0.3090714, -1.1857407, -0.065737605, 0.56432724)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2021259119]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollectCollision" type="CollisionShape3D" parent="Area3D" unique_id=675416694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00036621094, 0)
+shape = SubResource("CapsuleShape3D_lg8rx")
+
+[connection signal="body_entered" from="Area3D" to="." method="OnBodyEntered"]

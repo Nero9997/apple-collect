@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bpc0wpovky8hi"]
+
+[ext_resource type="PackedScene" uid="uid://dw1xb0j4ag0sy" path="res://Character.tscn" id="1_f0vml"]
+[ext_resource type="PackedScene" uid="uid://whun68cfgtyg" path="res://apple.tscn" id="2_lwlnj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chqlt"]
+size = Vector3(2.0237427, 0.32958984, 2.220459)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_chqlt"]
+
+[node name="Node3D" type="Node3D" unique_id=1775890550]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=653869019]
+transform = Transform3D(65.101265, 0, 0, 0, 1, 0, 0, 0, 70.80579, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1839580143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0630188, 0.027660012, -0.0013427734)
+shape = SubResource("BoxShape3D_chqlt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1091267002]
+transform = Transform3D(1, 0, 0, 0, 18.749142, 0, 0, 0, 1, -0.049072266, 0.0041283965, -0.018543962)
+mesh = SubResource("PlaneMesh_chqlt")
+
+[node name="Node3D" parent="." unique_id=1922674571 instance=ExtResource("1_f0vml")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.092050195, 1.6579888, 0.13272655)
+
+[node name="Node3D2" parent="." unique_id=1245764470 instance=ExtResource("2_lwlnj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.483388, 0.271313, 0)
+
+[node name="Node3D3" parent="." unique_id=572522179 instance=ExtResource("2_lwlnj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.185276, 0.542626, 0)
+
+[node name="Node3D4" parent="." unique_id=2080236952 instance=ExtResource("2_lwlnj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81393903, 1.8211598)
+
+[node name="Node3D5" parent="." unique_id=713778881 instance=ExtResource("2_lwlnj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.271313, -2.392103)

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://k2hncf4t3ol3"]
+
+[ext_resource type="Script" uid="uid://3oi1f2cmd5oe" path="res://PointCounter.cs" id="1_ovhfd"]
+
+[node name="Control" type="Control" unique_id=1588177071]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ovhfd")
+
+[node name="Label" type="Label" parent="." unique_id=1321588759]
+layout_mode = 0
+offset_right = 431.0
+offset_bottom = 90.0
